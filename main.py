@@ -71,6 +71,9 @@ def gate_errors(data):
 
 
 def main():
+    if not os.path.isfile(SRC):
+        print(f"main.py: {SRC} is missing", file=sys.stderr)
+        return 2
     with open(SRC, "rb") as fh:
         data = fh.read()
     errors = gate_errors(data)
@@ -91,9 +94,10 @@ def main():
               file=sys.stderr)
         return 1
     width, height = picture_size(data)
+    digest = hashlib.sha256(data).hexdigest()
     print(
         f"main.py: copied entry.png ({len(data):,} bytes, "
-        f"{width}x{height} pixels) to {dest}"
+        f"{width}x{height} pixels, sha256 {digest[:12]}…) to {dest}"
     )
     return 0
 
